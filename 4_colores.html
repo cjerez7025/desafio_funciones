@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4 Colores - Desafío 3</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    h2 {
+      color: #333;
+    }
+    .instrucciones {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 12px 20px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: #555;
+    }
+    .instrucciones kbd {
+      background: #eee;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 13px;
+    }
+    #contenedor {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .caja {
+      width: 200px;
+      height: 200px;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: background-color 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: rgba(0,0,0,0.4);
+      font-size: 13px;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Desafío 3 - Colores</h2>
+
+  <div class="instrucciones">
+    <strong>Click</strong> en cualquier div coloreado para volverlo negro.<br>
+    <strong>Teclado A / S / D</strong> → cambia el color del div blanco a
+    <span style="color:pink">rosado</span> /
+    <span style="color:orange">naranjo</span> /
+    <span style="color:deepskyblue">celeste</span>.<br>
+    <strong>Teclado Q / W / E</strong> → crea un nuevo div de color
+    <span style="color:purple">morado</span> /
+    <span style="color:gray">gris</span> /
+    <span style="color:saddlebrown">café</span>.
+  </div>
+
+  <div id="contenedor">
+    <!-- Requerimiento 3.1: 4 divs de 200x200 con colores e IDs únicos -->
+    <div id="div-azul"    class="caja" style="background-color: blue;   width:200px; height:200px;">Azul</div>
+    <div id="div-rojo"    class="caja" style="background-color: red;    width:200px; height:200px;">Rojo</div>
+    <div id="div-verde"   class="caja" style="background-color: green;  width:200px; height:200px;">Verde</div>
+    <div id="div-amarillo"class="caja" style="background-color: yellow; width:200px; height:200px;">Amarillo</div>
+
+    <!-- Div para requerimiento de teclado A/S/D -->
+    <div id="key" class="caja" style="background-color: white; width:200px; height:200px; border: 2px solid black;">
+      Presiona A/S/D
+    </div>
+  </div>
+
+  <script>
+    // ──────────────────────────────────────────────
+    // Requerimiento 3.2: click en cada div → negro
+    // ──────────────────────────────────────────────
+    const divs = ['div-azul', 'div-rojo', 'div-verde', 'div-amarillo']
+
+    divs.forEach(id => {
+      const el = document.getElementById(id)
+      el.addEventListener('click', function(event) {
+        event.target.style.backgroundColor = 'black'
+      })
+    })
+
+    // ──────────────────────────────────────────────
+    // Requerimiento 3.3: variable global de color + cambio con teclado A/S/D
+    // + creación de nuevos divs con Q/W/E
+    // ──────────────────────────────────────────────
+    let colorActual = null   // variable global de color
+
+    const keyDiv = document.getElementById('key')
+    const contenedor = document.getElementById('contenedor')
+
+    document.addEventListener('keydown', function(event) {
+      // Teclas A, S, D → asignar color global y pintar div "key"
+      if (event.key === 'a') {
+        colorActual = 'pink'
+        keyDiv.style.backgroundColor = colorActual
+        keyDiv.textContent = 'Rosado (a)'
+      } else if (event.key === 's') {
+        colorActual = 'orange'
+        keyDiv.style.backgroundColor = colorActual
+        keyDiv.textContent = 'Naranjo (s)'
+      } else if (event.key === 'd') {
+        colorActual = 'deepskyblue'
+        keyDiv.style.backgroundColor = colorActual
+        keyDiv.textContent = 'Celeste (d)'
+
+      // Teclas Q, W, E → crear nuevos divs
+      } else if (event.key === 'q') {
+        crearDiv('purple', 'Morado (q)')
+      } else if (event.key === 'w') {
+        crearDiv('gray', 'Gris (w)')
+      } else if (event.key === 'e') {
+        crearDiv('saddlebrown', 'Café (e)')
+      }
+    })
+
+    // Función para crear un nuevo div dinámico
+    const crearDiv = (color, label) => {
+      const nuevoDiv = document.createElement('div')
+      nuevoDiv.className = 'caja'
+      nuevoDiv.textContent = label
+      nuevoDiv.style.cssText = `background-color:${color}; width:200px; height:200px;`
+      // También puede volverse negro al hacer click
+      nuevoDiv.addEventListener('click', function(event) {
+        event.target.style.backgroundColor = 'black'
+        event.target.textContent = 'Negro'
+      })
+      contenedor.appendChild(nuevoDiv)
+    }
+  </script>
+
+</body>
+</html>

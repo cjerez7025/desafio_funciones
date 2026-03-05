@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desafío 3 - Funciones</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #f4f4f4;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: #2e7d32;
+    }
+
+    header p {
+      color: #666;
+      margin-top: 8px;
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 28px 24px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-top: 4px solid #2e7d32;
+    }
+
+    .card .badge {
+      font-size: 0.75rem;
+      font-weight: bold;
+      color: #fff;
+      background: #2e7d32;
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      width: fit-content;
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      color: #222;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    .card pre {
+      background: #f0f4f0;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      color: #333;
+      overflow-x: auto;
+    }
+
+    .card a {
+      margin-top: auto;
+      display: inline-block;
+      background: #2e7d32;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      text-align: center;
+      transition: background 0.2s;
+    }
+
+    .card a:hover {
+      background: #1b5e20;
+    }
+
+    .card.js {
+      border-top-color: #f9a825;
+    }
+
+    .card.js .badge {
+      background: #f9a825;
+      color: #333;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      color: #aaa;
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Desafío 3 — Funciones</h1>
+    <p>Desafío Latam · Ejercicios de transformación y manipulación de funciones en JavaScript</p>
+  </header>
+
+  <div class="grid">
+
+    <div class="card js">
+      <span class="badge">Requerimiento 1</span>
+      <h2>Función de Expresión</h2>
+      <p>Transformación de una declaración de función a una función de expresión.</p>
+      <pre>const example = function(a, b, c) {
+  return a + b + c
+}</pre>
+      <a href="1_funcion.js" target="_blank">Ver 1_funcion.js</a>
+    </div>
+
+    <div class="card js">
+      <span class="badge">Requerimiento 2</span>
+      <h2>Arrow Function</h2>
+      <p>Transformación a arrow function de una sola línea con retorno implícito.</p>
+      <pre>const suma = (a, b) => a + b</pre>
+      <a href="2_arrow.js" target="_blank">Ver 2_arrow.js</a>
+    </div>
+
+    <div class="card">
+      <span class="badge">Requerimiento 2.1 / 2.2 / 2.3</span>
+      <h2>Pintar Elemento</h2>
+      <p>Función <code>pintar(elemento, color)</code> que recibe el elemento clickeado y un color como argumento. Color verde por defecto, amarillo al hacer click.</p>
+      <a href="pintar.html" target="_blank">Abrir pintar.html</a>
+    </div>
+
+    <div class="card">
+      <span class="badge">Requerimiento 3</span>
+      <h2>4 Colores + Teclado</h2>
+      <p>4 divs de 200×200px. Click → negro. Teclas <kbd>A/S/D</kbd> cambian color. Teclas <kbd>Q/W/E</kbd> crean nuevos divs.</p>
+      <a href="4_colores.html" target="_blank">Abrir 4_colores.html</a>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>Desafío Latam · Desafío 3 — Funciones JavaScript</p>
+  </footer>
+
+</body>
+</html>
