@@ -6,6 +6,9 @@ const pintar = (elemento, color = 'green') => {
 
 const ele = document.getElementById('ele1')
 
+// Al cargar la página se aplica el color por defecto (verde)
+pintar(ele)
+
 // Al hacer click se pasa el elemento y el color amarillo como argumento
 ele.addEventListener('click', function(event) {
   pintar(event.target, 'yellow')
